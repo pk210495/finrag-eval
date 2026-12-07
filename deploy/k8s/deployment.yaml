@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finrag-api
+  labels: { app: finrag-api }
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: finrag-api }
+  template:
+    metadata:
+      labels: { app: finrag-api }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+    spec:
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: finrag-api } }
+      containers:
+        - name: api
+          image: ghcr.io/pk210495/finrag:0.1.0
+          ports: [{ containerPort: 8000 }]
+          envFrom:
+            - configMapRef: { name: finrag-config }
+            - secretRef: { name: finrag-secrets }   # ANTHROPIC_API_KEY
+          resources:
+            requests: { cpu: "1", memory: 768Mi }
+            limits: { cpu: "2", memory: 1536Mi }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8000 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 10
+            failureThreshold: 3
+          lifecycle:
+            preStop:   # let the load balancer drain this pod before shutdown
+              exec: { command: ["sleep", "10"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finrag-api
+spec:
+  selector: { app: finrag-api }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finrag-config
+data:
+  REDIS_URL: redis://finrag-redis.cache.svc:6379/0    # use ElastiCache / Memorystore in production
+  FINRAG_GENERATOR: claude
+  FINRAG_RATE_LIMIT_PER_MIN: "60"
+  FINRAG_RATE_LIMIT_BURST: "20"
+  FINRAG_MAX_INFLIGHT_LLM: "64"
+  FINRAG_MAX_QUEUE_WAIT_S: "2"
+  WEB_CONCURRENCY: "2"
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: finrag-api
+spec:
+  minAvailable: 66%
+  selector:
+    matchLabels: { app: finrag-api }

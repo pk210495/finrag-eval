@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+artifacts/
+results/
+data/edgar/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

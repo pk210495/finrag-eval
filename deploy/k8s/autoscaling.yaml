@@ -1,0 +1,44 @@
+# Option A: plain HPA on CPU (works on any cluster with metrics-server).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: finrag-api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: finrag-api }
+  minReplicas: 3
+  maxReplicas: 60
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 60 }
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{ type: Percent, value: 100, periodSeconds: 30 }]   # double every 30 s on spikes
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies: [{ type: Percent, value: 20, periodSeconds: 60 }]
+---
+# Option B (preferred): KEDA on request rate and LLM queue depth from Prometheus.
+# CPU is a poor signal for an I/O-bound service whose pods mostly wait on the LLM.
+# Use either A or B, not both.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: finrag-api
+spec:
+  scaleTargetRef: { name: finrag-api }
+  minReplicaCount: 3
+  maxReplicaCount: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc:9090
+        query: sum(rate(finrag_requests_total[1m]))
+        threshold: "250"          # target req/s per 2-vCPU pod: half of the ~500 req/s measured
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc:9090
+        query: sum(finrag_llm_waiting)
+        threshold: "20"           # scale before requests start getting shed with 503s

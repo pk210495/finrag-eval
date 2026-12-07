@@ -1,0 +1,34 @@
+{"id": "q001", "question": "What was Northwind Turbines' total revenue in FY2025?", "answer": "INR 11,100 crore", "doc_id": "northwind_fy2025", "section": "Segment Results", "answerable": true}
+{"id": "q002", "question": "What EBITDA margin did Northwind's Operations & Maintenance segment report in FY2025?", "answer": "27.5%", "doc_id": "northwind_fy2025", "section": "Segment Results", "answerable": true}
+{"id": "q003", "question": "How many GW of turbines did Northwind deliver in FY2025?", "answer": "2.1 GW", "doc_id": "northwind_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q004", "question": "Why did Northwind's gross margin decline in FY2025?", "answer": "Higher steel and rare-earth magnet prices; gross margin fell 90 basis points to 24.1%", "doc_id": "northwind_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q005", "question": "What was Northwind's order book at the end of FY2025?", "answer": "5.6 GW", "doc_id": "northwind_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q006", "question": "What is Northwind's net debt to EBITDA ratio?", "answer": "1.28x", "doc_id": "northwind_fy2025", "section": "Liquidity and Capital Resources", "answerable": true}
+{"id": "q007", "question": "What dividend per share did the Northwind board recommend?", "answer": "INR 4.50 per share", "doc_id": "northwind_fy2025", "section": "Liquidity and Capital Resources", "answerable": true}
+{"id": "q008", "question": "What share of permanent magnets comes from Northwind's two main suppliers?", "answer": "70%", "doc_id": "northwind_fy2025", "section": "Risk Factors", "answerable": true}
+{"id": "q009", "question": "How large are Northwind's warranty provisions and why did they increase?", "answer": "INR 455 crore, after a gearbox bearing issue on the NT-3.3 model", "doc_id": "northwind_fy2025", "section": "Risk Factors", "answerable": true}
+{"id": "q010", "question": "How many employees did Northwind have as of 31 March 2025?", "answer": "6,420", "doc_id": "northwind_fy2025", "section": "Business Overview", "answerable": true}
+{"id": "q011", "question": "What total payment volume did Kestrel Payments process in fiscal 2025?", "answer": "USD 184 billion", "doc_id": "kestrel_fy2025", "section": "Business Overview", "answerable": true}
+{"id": "q012", "question": "What was Kestrel's net revenue in FY2025?", "answer": "USD 1,236 million", "doc_id": "kestrel_fy2025", "section": "Results of Operations", "answerable": true}
+{"id": "q013", "question": "Why did Kestrel's take rate decline?", "answer": "A higher mix of large merchants with negotiated pricing; down 2 basis points to 67 bps", "doc_id": "kestrel_fy2025", "section": "Results of Operations", "answerable": true}
+{"id": "q014", "question": "What were Kestrel's fraud losses as a share of TPV in fiscal 2025?", "answer": "3.1 basis points of TPV", "doc_id": "kestrel_fy2025", "section": "Fraud and Risk Management", "answerable": true}
+{"id": "q015", "question": "How fast does Kestrel's fraud model score a transaction?", "answer": "Under 40 milliseconds", "doc_id": "kestrel_fy2025", "section": "Fraud and Risk Management", "answerable": true}
+{"id": "q016", "question": "How large is the share repurchase program Kestrel authorized?", "answer": "USD 150 million", "doc_id": "kestrel_fy2025", "section": "Liquidity", "answerable": true}
+{"id": "q017", "question": "What was Kestrel's free cash flow in fiscal 2025?", "answer": "USD 214 million", "doc_id": "kestrel_fy2025", "section": "Liquidity", "answerable": true}
+{"id": "q018", "question": "What share of Kestrel's net revenue comes from its top 20 merchants?", "answer": "19%", "doc_id": "kestrel_fy2025", "section": "Risk Factors", "answerable": true}
+{"id": "q019", "question": "How many active merchants does Kestrel serve?", "answer": "412,000", "doc_id": "kestrel_fy2025", "section": "Business Overview", "answerable": true}
+{"id": "q020", "question": "What was Kestrel's adjusted EBITDA growth?", "answer": "+28.8%, to USD 309 million", "doc_id": "kestrel_fy2025", "section": "Results of Operations", "answerable": true}
+{"id": "q021", "question": "What was Aravalli Foods' revenue from operations in FY2025?", "answer": "INR 6,480 crore", "doc_id": "aravalli_fy2025", "section": "Financial Highlights", "answerable": true}
+{"id": "q022", "question": "How much did Aravalli spend on advertising and promotion in FY2025?", "answer": "INR 518 crore", "doc_id": "aravalli_fy2025", "section": "Financial Highlights", "answerable": true}
+{"id": "q023", "question": "What share of Aravalli's revenue came from snacks?", "answer": "54%", "doc_id": "aravalli_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q024", "question": "How much did Aravalli's exports grow?", "answer": "22%, to INR 710 crore", "doc_id": "aravalli_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q025", "question": "What share of Aravalli's domestic revenue came from quick-commerce?", "answer": "9%, up from 4%", "doc_id": "aravalli_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q026", "question": "Where is Aravalli building its new dairy plant?", "answer": "Madhya Pradesh", "doc_id": "aravalli_fy2025", "section": "Liquidity and Capital Resources", "answerable": true}
+{"id": "q027", "question": "What share of Aravalli's raw material costs is palm oil, wheat and milk?", "answer": "46%", "doc_id": "aravalli_fy2025", "section": "Risk Factors", "answerable": true}
+{"id": "q028", "question": "How many retail outlets sell Aravalli products?", "answer": "1.9 million", "doc_id": "aravalli_fy2025", "section": "Business Overview", "answerable": true}
+{"id": "q029", "question": "What was Aravalli's profit after tax in FY2025?", "answer": "INR 612 crore", "doc_id": "aravalli_fy2025", "section": "Financial Highlights", "answerable": true}
+{"id": "q030", "question": "Why did Aravalli's gross margin expand?", "answer": "Palm oil prices eased; gross margin rose to 39.0% from 38.0%", "doc_id": "aravalli_fy2025", "section": "Management Discussion and Analysis", "answerable": true}
+{"id": "q031", "question": "What was Northwind Turbines' revenue in FY2023?", "answer": null, "doc_id": null, "section": null, "answerable": false}
+{"id": "q032", "question": "Who is the CEO of Kestrel Payments?", "answer": null, "doc_id": null, "section": null, "answerable": false}
+{"id": "q033", "question": "How many patents does Aravalli Foods hold?", "answer": null, "doc_id": null, "section": null, "answerable": false}
+{"id": "q034", "question": "What is Kestrel's credit rating from Moody's?", "answer": null, "doc_id": null, "section": null, "answerable": false}
